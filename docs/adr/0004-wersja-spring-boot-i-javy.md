@@ -1,6 +1,6 @@
 # ADR-0004. Wersja Spring Boot i Javy
 
-- **Status:** przyjęta, 2026-12-15
+- **Status:** przyjęta, 2026-12-15; zmieniona 2026-12-16 (Java 27 → 25)
 - **Data:** 2026-12-14
 
 ## Kontekst
@@ -31,11 +31,12 @@ Plan zakłada Javę 21 i Spring Boot 3.x z otwartą opcją Boot 4. Stan na grudz
 ## Decyzja
 
 - **Spring Boot:** najnowszy GA z linii 4.x w chwili stawiania szkieletu (sprawdzić na start.spring.io).
-- **Java:** 27. Chcę pracować na najnowszej wersji i znać zmiany aż do 27. W checkliście jest przegląd nowości z wersji 22–27.
+- **Java:** 25 (LTS). Pierwotnie wybrana była 27; zmiana na 25 z 2026-12-16.
 
 ## Konsekwencje
 
-- Planowane aktualizacje: Java 28 w marcu 2027, potem Java 29 LTS. Każda aktualizacja jest okazją, żeby przećwiczyć migrację i opowiedzieć o niej na rozmowie.
-- Wersja Javy jest ustawiona w jednym miejscu: Gradle toolchain i obraz bazowy w Jib. Przy szkielecie sprawdzamy, czy Gradle, Spring Boot, Jib i PIT działają z 27. Jeśli coś nie działa, wracamy do 25 i zapisujemy to tutaj.
-- Sprawdzone przy szkielecie (Spring Boot 4.2.0, Gradle 9.9.4, Temurin 27.0.1): build i testy działają. Jib 3.5.6 nie czyta klas Javy 27, więc klasa główna jest podana jawnie w `jib.container.mainClass`.
+- Planowana aktualizacja: Java 29 LTS po wydaniu (wrzesień 2027). To okazja, żeby przećwiczyć migrację i opowiedzieć o niej na rozmowie.
+- Wersja Javy jest ustawiona w jednym miejscu: Gradle toolchain i obraz bazowy w Jib, plus `java-version` w workflowach CI.
+- Sprawdzone przy szkielecie na Javie 27 (Spring Boot 4.2.0, Gradle 9.9.4, Temurin 27.0.1): build i testy działały, ale Jib 3.5.6 nie czytał klas Javy 27 i wymagał jawnego `jib.container.mainClass`.
+- Sprawdzone po zmianie na 25 (2026-12-16): build, testy i `jibBuildTar` działają, Jib sam wykrywa klasę główną, więc obejście usunięte.
 - Funkcji w preview nie używamy w kodzie produkcyjnym projektu.

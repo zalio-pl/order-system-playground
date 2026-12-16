@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "27"
+          java-version: "25"
       - uses: gradle/actions/setup-gradle@v6
       - uses: docker/login-action@v4
         with:
