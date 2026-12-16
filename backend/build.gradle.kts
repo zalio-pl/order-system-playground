@@ -10,7 +10,7 @@ version = providers.gradleProperty("releaseVersion").getOrElse("0.0.1-SNAPSHOT")
 
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(27)
+		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
 
@@ -50,7 +50,7 @@ val imageArchs = providers.gradleProperty("imageArchs").map { it.split(",") }.ge
 
 jib {
 	from {
-		image = "eclipse-temurin:27-jre"
+		image = "eclipse-temurin:25-jre"
 		platforms {
 			imageArchs.forEach { arch ->
 				platform {
@@ -65,8 +65,6 @@ jib {
 		tags = setOf(version.toString())
 	}
 	container {
-		// Jib's bundled ASM can't read Java 27 class files, so main-class inference fails.
-		mainClass = "dev.playground.orders.OrderSystemApplication"
 		ports = listOf("8080")
 	}
 }
