@@ -1,5 +1,7 @@
 # Wymagania funkcjonalne
 
+- **Status:** szkic, 2026-12-16. Wymagania etapu doprecyzowujemy na początku każdego etapu.
+
 Domena systemu zamówień w zakresie potrzebnym do etapów 1–6 planu nauki. Wymagania niefunkcjonalne są poza tym dokumentem.
 
 ## Aktorzy
