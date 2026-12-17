@@ -10,6 +10,7 @@ import dev.playground.orders.order.PlaceOrderCommand.RequestedLine;
 import dev.playground.orders.order.PlacementResult.Created;
 import dev.playground.orders.order.PlacementResult.Replayed;
 import java.time.Clock;
+import java.time.temporal.ChronoUnit;
 import java.util.LinkedHashMap;
 import java.util.Optional;
 import java.util.UUID;
@@ -74,7 +75,8 @@ public class OrderPlacement {
 					return new OrderLine(l.productId(), quote.name(), l.quantity(), quote.price());
 				})
 				.toList();
-		var placed = Order.place(OrderId.random(), lines, command.deliveryAddress(), clock.instant());
+		var placed = Order.place(OrderId.random(), lines, command.deliveryAddress(),
+				clock.instant().truncatedTo(ChronoUnit.MICROS));
 
 		var priceChanges = command.lines().stream()
 				.filter(l -> l.expectedUnitPrice().compareTo(quotes.get(l.productId()).price()) != 0)
