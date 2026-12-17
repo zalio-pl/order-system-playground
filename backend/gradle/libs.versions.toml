@@ -3,6 +3,7 @@ spring-boot = "4.2.0"
 spring-dependency-management = "1.1.7"
 spring-modulith = "2.2.0"
 jib = "3.5.6"
+openapi-generator = "7.28.0"
 
 [libraries]
 spring-modulith-bom = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "spring-modulith" }
@@ -11,3 +12,4 @@ spring-modulith-bom = { module = "org.springframework.modulith:spring-modulith-b
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
 spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
 jib = { id = "com.google.cloud.tools.jib", version.ref = "jib" }
+openapi-generator = { id = "org.openapi.generator", version.ref = "openapi-generator" }
