@@ -136,6 +136,17 @@ class OrdersControllerTest {
 	}
 
 	@Test
+	void nullLineReturns400() {
+		var body = VALID_BODY.replace("\"lines\": [", "\"lines\": [null, ");
+
+		var response = post(body);
+
+		assertThat(response).hasStatus(HttpStatus.BAD_REQUEST);
+		assertThat(response).bodyJson().extractingPath("$.type").isEqualTo("/problems/validation-failed");
+		then(placement).should(never()).place(any(), any());
+	}
+
+	@Test
 	void ruleViolationReturns400() {
 		given(placement.place(eq(KEY), any())).willThrow(new OrderRuleViolationException("WAL-3", "product repeats"));
 

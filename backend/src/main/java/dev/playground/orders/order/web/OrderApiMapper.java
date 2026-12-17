@@ -6,6 +6,7 @@ import dev.playground.orders.order.LineIssue;
 import dev.playground.orders.order.LineIssue.OutOfStock;
 import dev.playground.orders.order.LineIssue.PriceChanged;
 import dev.playground.orders.order.Order;
+import dev.playground.orders.order.OrderRuleViolationException;
 import dev.playground.orders.order.OrderStatus.AwaitingPayment;
 import dev.playground.orders.order.OrderStatus.Placed;
 import dev.playground.orders.order.OrderStatus.Rejected;
@@ -28,6 +29,10 @@ final class OrderApiMapper {
 	}
 
 	static PlaceOrderCommand toCommand(PlaceOrderRequestDto request) {
+		// @Valid on the generated List<@Valid ...> skips null elements.
+		if (request.lines().contains(null)) {
+			throw new OrderRuleViolationException("WAL-1", "order line cannot be null");
+		}
 		var lines = request.lines().stream()
 				.map(l -> new RequestedLine(new ProductId(l.productId()), l.quantity(), Money.of(l.expectedUnitPrice().amount())))
 				.toList();
