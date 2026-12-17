@@ -3,6 +3,7 @@ plugins {
 	alias(libs.plugins.spring.boot)
 	alias(libs.plugins.spring.dependency.management)
 	alias(libs.plugins.jib)
+	alias(libs.plugins.openapi.generator)
 }
 
 group = "dev.playground"
@@ -24,6 +25,7 @@ dependencies {
 
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
+	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.springframework.modulith:spring-modulith-observability-api")
 	implementation("org.springframework.modulith:spring-modulith-starter-core")
@@ -39,6 +41,41 @@ dependencies {
 	testImplementation("org.testcontainers:testcontainers-junit-jupiter")
 	testImplementation("org.testcontainers:testcontainers-postgresql")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+val openApiOutput = layout.buildDirectory.dir("generated/openapi")
+
+openApiGenerate {
+	generatorName = "spring"
+	inputSpec = layout.projectDirectory.file("src/main/resources/openapi/openapi.yaml")
+	outputDir = openApiOutput
+	apiPackage = "dev.playground.orders.order.web.api"
+	modelPackage = "dev.playground.orders.order.web.api.model"
+	globalProperties = mapOf("apis" to "", "models" to "", "supportingFiles" to "false", "apiDocs" to "false", "modelDocs" to "false")
+	configOptions = mapOf(
+		"interfaceOnly" to "true",
+		"hideGenerationTimestamp" to "true",
+		"useTags" to "true",
+		"skipDefaultInterface" to "true",
+		"useSpringBoot4" to "true",
+		"useJackson3" to "true",
+		"useRecords" to "true",
+		"openApiNullable" to "false",
+		"useBeanValidation" to "true",
+		"annotationLibrary" to "none",
+		"documentationProvider" to "none",
+		"generateJsonIncludeAnnotations" to "false",
+		"generateJsonSetterNullsAnnotations" to "false",
+		"sourceFolder" to "src/main/java",
+	)
+}
+
+sourceSets.main {
+	java.srcDir(openApiOutput.map { it.dir("src/main/java") })
+}
+
+tasks.compileJava {
+	dependsOn(tasks.openApiGenerate)
 }
 
 tasks.withType<Test> {

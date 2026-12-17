@@ -26,4 +26,4 @@ Contract-first: `backend/src/main/resources/openapi/openapi.yaml` i openapi-gene
 
 - Mapowanie nie jest kosztem samego contract-first: model domenowy na records i tak nie powinien być DTO API, więc w code-first też mapowalibyśmy z własnych DTO.
 - Frontend w etapie 3 generuje klienta TypeScript z tego samego pliku.
-- Zgodność generatora ze Spring Boot 4.2 i Jackson 3 trzeba sprawdzić przy konfiguracji builda.
+- Sprawdzone 2026-12-17: openapi-generator 7.28.0 ma opcje `useSpringBoot4` i `useJackson3`, a wygenerowany kod kompiluje się na Boot 4.2. Generowany kod leży w pakiecie modułu Order (`order.web.api`), bo pakiet bezpośrednio pod `dev.playground.orders` Spring Modulith uznałby za osobny moduł.
