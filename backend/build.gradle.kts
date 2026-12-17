@@ -24,17 +24,19 @@ dependencies {
 	testImplementation(platform(libs.spring.modulith.bom))
 
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
-	implementation("org.springframework.boot:spring-boot-starter-jdbc")
+	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	implementation("org.springframework.boot:spring-boot-starter-flyway")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.springframework.modulith:spring-modulith-observability-api")
 	implementation("org.springframework.modulith:spring-modulith-starter-core")
+	runtimeOnly("org.flywaydb:flyway-database-postgresql")
 	runtimeOnly("org.postgresql:postgresql")
 	runtimeOnly("org.springframework.modulith:spring-modulith-actuator")
 	runtimeOnly("org.springframework.modulith:spring-modulith-observability-core")
 
 	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
-	testImplementation("org.springframework.boot:spring-boot-starter-jdbc-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("org.springframework.boot:spring-boot-testcontainers")
 	testImplementation("org.springframework.modulith:spring-modulith-starter-test")
@@ -51,6 +53,7 @@ openApiGenerate {
 	outputDir = openApiOutput
 	apiPackage = "dev.playground.orders.order.web.api"
 	modelPackage = "dev.playground.orders.order.web.api.model"
+	modelNameSuffix = "Dto"
 	globalProperties = mapOf("apis" to "", "models" to "", "supportingFiles" to "false", "apiDocs" to "false", "modelDocs" to "false")
 	configOptions = mapOf(
 		"interfaceOnly" to "true",
